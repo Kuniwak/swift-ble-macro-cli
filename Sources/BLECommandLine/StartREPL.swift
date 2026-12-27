@@ -1,3 +1,4 @@
+import BLETasks
 import Foundation
 import ArgumentParser
 import Combine
@@ -49,14 +50,14 @@ struct StartREPL: AsyncParsableCommand {
             print(toStderr: "connecting...")
             
             let central = CentralManager(loggingBy: logger)
-            let centralManagerTasks = BLEInterpreter.CentralManagerTasks(loggingBy: logger, centralManager: central)
+            let centralManagerTasks = CentralManagerTasks(centralManager: central)
             let peripheral = try await centralManagerTasks.connect(uuid: uuid).get()
             defer { central.cancelPeripheralConnection(peripheral) }
             let peripheralTasks = PeripheralTasks(peripheral: peripheral)
 
             print(toStderr: "connected")
             
-            let interpreter = Interpreter(onPeripheral: peripheral, loggingBy: logger)
+            let interpreter = Interpreter(onPeripheral: peripheralTasks, loggingBy: logger)
             let repl = REPL(
                 interpretingBy: interpreter,
                 loggingBy: logger,
