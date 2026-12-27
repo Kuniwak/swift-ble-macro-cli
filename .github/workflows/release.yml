@@ -30,7 +30,7 @@ jobs:
 
       - name: Upload Artifacts
         run: |
-          gh release create "${{ github.ref_name }}" .build/arm64-apple-macosx/debug/ble
+          gh release create "${{ github.ref_name }}" .build/debug/ble
         env:
           GITHUB_TOKEN: ${{ github.TOKEN }}
           
