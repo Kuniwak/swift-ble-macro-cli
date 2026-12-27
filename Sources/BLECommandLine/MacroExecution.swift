@@ -1,3 +1,4 @@
+import BLETasks
 import struct Foundation.UUID
 import struct Foundation.ObjCBool
 import class Foundation.FileManager
@@ -71,16 +72,16 @@ struct MacroExecution: AsyncParsableCommand {
             logger.info("compilation succeeded")
             
             let central = CentralManager(loggingBy: logger)
-            let peripheralTasks = BLEInterpreter.CentralManagerTasks(loggingBy: logger, centralManager: central)
+            let centralManagerTasks = CentralManagerTasks(centralManager: central)
             
             logger.info("connecting...")
 
-            let peripheral = try await peripheralTasks.connect(uuid: uuid).get()
+            let peripheral = try await centralManagerTasks.connect(uuid: uuid).get()
             defer { central.cancelPeripheralConnection(peripheral) }
 
             logger.info("connected")
             
-            let interpreter = Interpreter(onPeripheral: peripheral, loggingBy: logger) { data in
+            let interpreter = Interpreter(onPeripheral: PeripheralTasks(peripheral: peripheral), loggingBy: logger) { data in
                 print(toStdout: HexEncoding.lower.encode(data: data))
             }
             _ = try await interpreter.interpret(commands: commands).get()

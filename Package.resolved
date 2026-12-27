@@ -1,13 +1,13 @@
 {
-  "originHash" : "ad22a6314a0bd0cd562dadb5c61cb7e9bf3cb4d77b4d12328bdf9dbb324d4ae2",
+  "originHash" : "5322063657099c88542141b3273d49e7938c474851f7519d1eabd895a278c3a5",
   "pins" : [
     {
       "identity" : "core-bluetooth-testable",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Kuniwak/core-bluetooth-testable.git",
       "state" : {
-        "revision" : "165af8875f65faa198811dcbf773f6bcce40566b",
-        "version" : "5.0.0"
+        "revision" : "36e26fbaa93c81296876fd2f8249073805211f5a",
+        "version" : "6.1.0"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Kuniwak/swift-ble-macro.git",
       "state" : {
-        "revision" : "66d9fa8b97401818ec78090737c9d681b97efc44",
-        "version" : "3.0.0"
+        "revision" : "f8624e92329c998cbba6489142fb4c02c0546857",
+        "version" : "6.0.0"
       }
     },
     {
